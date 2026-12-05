@@ -51,7 +51,6 @@ a{color:inherit}
     <p class="role"><b>Video Editor for YouTube</b><br>Shorts · long-form · retention-focused edits</p>
     <a class="btn" href="#portfolio">Portfolio</a>
   </div>
-  <span class="scroll-hint">Scroll ↓</span>
 </header>
 
 <style>
@@ -155,6 +154,11 @@ $('clips').innerHTML = CONFIG.videos.map(v => {
     style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')"></button>
     <div class="cap">${esc(v.title)}</div></div>`;
 }).join('');
+document.querySelectorAll('#clips button[data-id]').forEach(btn => {
+  const hi = new Image();
+  hi.onload = () => { if (hi.naturalWidth > 200) btn.style.backgroundImage = `url('${hi.src}')`; };
+  hi.src = `https://i.ytimg.com/vi/${btn.dataset.id}/oardefault.jpg`;
+});
 
 $('clips').addEventListener('click', e => {
   const b = e.target.closest('button[data-id]'); if (!b) return;
