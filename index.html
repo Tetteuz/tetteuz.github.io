@@ -48,20 +48,20 @@ a{color:inherit}
     <div class="rec">Available for new projects</div>
     <div class="frame" id="photo"></div>
     <h1 id="name">Matheus</h1>
-    <p class="role"><b>Video Editor for YouTube</b><br>Shorts · long-form · retention-focused edits</p>
+    <p class="role"><b>Video Editor for YouTube</b><br>Short &amp; long-form videos</p>
     <a class="btn" href="#portfolio">Portfolio</a>
   </div>
 </header>
 
 <style>
-.about{text-align:center;max-width:720px}
-.about h2{font-size:clamp(30px,5vw,44px);margin-bottom:18px}
-.about p{color:var(--mute);margin:0 auto}
+.flow{display:flex;justify-content:center}
+.flow a{display:block;width:44px;height:clamp(100px,16vw,160px);position:relative}
+.flow a::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;border-radius:2px;background:linear-gradient(var(--red),transparent)}
+.flow a::after{content:"";position:absolute;left:17px;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red);animation:drop 2.2s ease-in infinite}
+@keyframes drop{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 10px);opacity:0}}
+.flow+#portfolio{padding-top:28px}
 </style>
-<section class="band about">
-  <h2>I turn raw footage into videos people watch to the end.</h2>
-  <p>Fast cuts, clean captions, sound design and pacing built for the YouTube algorithm. Send me your footage and I'll send back a video ready to post.</p>
-</section>
+<div class="flow"><a href="#portfolio" aria-label="Go to portfolio"></a></div>
 
 <style>
 #portfolio{text-align:center;scroll-margin-top:20px}
